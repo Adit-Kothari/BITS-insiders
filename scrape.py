@@ -25,6 +25,12 @@ import pymupdf
 import requests
 from bs4 import BeautifulSoup, Comment, NavigableString
 
+try:
+    import truststore            # check certificates the way Windows does
+    truststore.inject_into_ssl()
+except ImportError:
+    pass                         # fall back to the certificates bundled with requests
+
 USER_AGENT = "BITSInsiderStudentProject/0.1"
 DELAY_SECONDS = 3            # pause between requests, to be polite
 THIN_PAGE_CHARS = 500        # below this, look at the page yourself
@@ -79,7 +85,9 @@ class Fetcher:
                 time.sleep(10)
                 response = self._get(url)
         except requests.RequestException as error:
-            raise RuntimeError(f"network error: {type(error).__name__}") from error
+            detail = re.search(r"[A-Z]+(?:_[A-Z]+)+", str(error))    # e.g. CERTIFICATE_VERIFY_FAILED
+            reason = f" ({detail.group()})" if detail else ""
+            raise RuntimeError(f"network error: {type(error).__name__}{reason}") from error
         if response.status_code in (401, 403, 429):  # a refusal: do not push
             self.blocked_hosts.add(host)
         if response.status_code != 200:
@@ -90,8 +98,11 @@ class Fetcher:
 
 # ---------- 2. Turn HTML and PDF into text ----------
 
-DROP_TAGS = ["script", "style", "noscript", "nav", "header", "footer", "form",
-             "svg", "iframe", "template"]
+# "form" is not dropped: ASP.NET sites wrap the whole page in one form.
+DROP_TAGS = ["script", "style", "noscript", "nav", "header", "footer", "select",
+             "textarea", "svg", "iframe", "template"]
+# Where the real content usually sits. The first one with enough text is used.
+MAIN_AREAS = ["#Content", "main", "[role=main]"]
 DROP_NAMES = re.compile(r"(^|[-_])(menu|navbar|nav|footer|cookie|breadcrumbs?|offcanvas)([-_]|$)", re.I)
 BLOCKS = {"p", "div", "section", "article", "main", "ul", "ol", "li", "table", "dl",
           "dt", "dd", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "td",
@@ -102,18 +113,37 @@ def tidy(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def remove_page_furniture(soup):
-    """Delete menus and footers, but never anything holding most of the text."""
-    for tag in soup(DROP_TAGS):
+def label_tabs(soup):
+    """Turn each tab's clickable label into a heading above that tab's content."""
+    for pane in soup.select(".tab-pane[id]"):
+        target = "#" + pane["id"]
+        for label in soup.find_all(["a", "button"]):
+            if target in (label.get("href"), label.get("data-target"), label.get("data-bs-target")):
+                heading = soup.new_tag("h2")
+                heading.string = tidy(label.get_text(" "))
+                pane.insert(0, heading)
+                break
+
+
+def is_mostly_links(tag):
+    text = len(tidy(tag.get_text(" "))) or 1
+    links = sum(len(tidy(link.get_text(" "))) for link in tag.find_all("a"))
+    return links / text >= 0.5
+
+
+def remove_page_furniture(area):
+    """Delete menus and footers. A menu-like name alone is not enough: the
+    element must also be short or made mostly of links."""
+    for tag in area(DROP_TAGS):
         tag.decompose()
-    total = len(soup.get_text()) or 1
-    for tag in soup.find_all(True):
+    for tag in area.find_all(True):
         if tag.decomposed or tag.name in ("html", "body", "main", "article"):
             continue
         names = list(tag.get("class") or []) + [tag.get("id") or ""]
-        if any(DROP_NAMES.search(name) for name in names):
-            if len(tag.get_text()) < total / 2:
-                tag.decompose()
+        if "tab-pane" in names or not any(DROP_NAMES.search(name) for name in names):
+            continue
+        if len(tidy(tag.get_text(" "))) < 300 or is_mostly_links(tag):
+            tag.decompose()
 
 
 def table_lines(table):
@@ -167,8 +197,15 @@ def html_lines(node):
 def read_html(path):
     soup = BeautifulSoup(path.read_bytes(), "lxml")
     title = tidy(soup.title.get_text()) if soup.title else ""
-    remove_page_furniture(soup)
-    return title, html_lines(soup.body or soup)
+    label_tabs(soup)
+    area = soup.body or soup
+    for selector in MAIN_AREAS:
+        match = soup.select_one(selector)
+        if match and len(tidy(match.get_text(" "))) >= 200:
+            area = match
+            break
+    remove_page_furniture(area)
+    return title, html_lines(area)
 
 
 def read_pdf(path):
