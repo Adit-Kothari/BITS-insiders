@@ -1,0 +1,26 @@
+topic,question,type,answer_source,origin
+Admission,What BITSAT score do I need for CSE at each campus?,number,facts.csv: cutoff,draft
+Admission,"Am I eligible, and what board marks do I need?",text,TO FIND: full BITSAT brochure PDF,draft
+Admission,"How many times can I take BITSAT, and what is the pattern?",text,TO FIND: full BITSAT brochure PDF,draft
+Admission,Can I change my branch after first year?,text,TO FIND: Academic Regulations,draft
+Money,"What will four years cost, including hostel?",number,facts.csv: fees (needs yearly tuition schedule),draft
+Money,"Can I get a scholarship, and can I lose it?",both,facts.csv: scholarship + scholarship page,draft
+Money,Can I get an education loan?,text,TO FIND: official page,draft
+Courses,What will I study in each year of my branch?,text,TO FIND: Bulletin,draft
+Courses,What does a particular course cover?,text,TO FIND: Bulletin course descriptions,draft
+Courses,What is a dual degree and how is the second degree allotted?,text,FD brochure page,draft
+Courses,Can I do a minor?,text,TO FIND: Bulletin,draft
+Practice School,What is PS and how is it different from an internship?,text,text/practice_school.md,draft
+Practice School,"Is PS compulsory, and do I get paid?",both,text/practice_school.md + facts.csv,draft
+Placements,What is the median package?,number,facts.csv: placements,draft
+Placements,What is the median package for my branch?,number,NO PUBLIC OFFICIAL SOURCE FOUND YET,draft
+Placements,Which companies visit?,text,TO FIND: placement unit page,draft
+Research,Which labs and research centres can undergraduates use?,text,TO FIND: department pages,draft
+Research,Can I do a thesis or research project as a BE student?,text,TO FIND: Bulletin + department pages,draft
+Campus life,What are the hostels and food like?,both,TO FIND: SWD page,draft
+Campus life,Is there an attendance rule?,text,TO FIND: Academic Regulations,draft
+Campus life,Which clubs and fests are there?,text,TO FIND: student activities page,draft
+Campus life,"Is the campus safe, and who do I contact for help?",text,TO FIND: SWD page,draft
+Choosing,Should I take CSE at Goa or ECE at Pilani?,opinion,Compare facts; do not choose for them,draft
+Choosing,Is BITS better than an NIT or IIIT?,opinion,Compare facts; do not choose for them,draft
+Out of scope,Will I get in with 250 marks?,opinion,Show past cutoffs; never predict,draft

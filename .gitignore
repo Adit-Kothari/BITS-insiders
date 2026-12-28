@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets: never commit API keys
+.env
+.env.*
+!.env.example
+
+# Downloaded and extracted documents: too large, and BITS owns the content.
+# Anyone can recreate them with scrape.py and extract.py.
+*.pdf
+data/raw/
+data/clean/
+data/old/
+data/*_pages.json
+data/discovered.csv
+data/manifest.csv
+
+# Never commit student placement data
+*lacement_[Tt]racker*
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
