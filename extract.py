@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pymupdf
 
+from pdf_text import bold_lines, page_text
+
 if len(sys.argv) != 3:
     sys.exit("Usage: python extract.py <input.pdf> <output.json>")
 
@@ -19,8 +21,9 @@ if not pdf_path.exists():
 pages = []
 with pymupdf.open(pdf_path) as doc:
     for i, page in enumerate(doc, start=1):
-        # sort=True orders text by its position on the page
-        pages.append({"pdf_page": i, "text": page.get_text(sort=True)})
+        # page_text reads two-column pages one column at a time
+        bold, headings = bold_lines(page)
+        pages.append({"pdf_page": i, "text": page_text(page), "bold": bold, "headings": headings})
 
 with open(out_path, "w", encoding="utf-8") as f:
     json.dump(pages, f, ensure_ascii=False, indent=2)

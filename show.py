@@ -1,18 +1,20 @@
 """Print every place a piece of text appears in the extracted pages.
 
 Usage: python show.py 4.19
+       python show.py "Power Electronics" data/bulletin_pages.json
 """
 import json
 import sys
 
 CONTEXT = 6  # lines to print after each hit
 
-if len(sys.argv) != 2:
-    sys.exit("Usage: python show.py <text to find>")
+if len(sys.argv) not in (2, 3):
+    sys.exit('Usage: python show.py "<text to find>" [pages file]')
 
 target = sys.argv[1]
+pages_file = sys.argv[2] if len(sys.argv) == 3 else "data/ar_pages.json"
 
-with open("data/ar_pages.json", encoding="utf-8") as f:
+with open(pages_file, encoding="utf-8") as f:
     pages = json.load(f)
 
 hits = 0

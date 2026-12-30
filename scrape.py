@@ -1,5 +1,8 @@
 """Download the pages listed in sources.csv and turn them into clean text.
 
+A source whose method is "manual" (such as a Google Drive file) is not
+downloaded: save it in data/raw yourself, named after its id.
+
 python scrape.py              download everything, then clean it
 python scrape.py --clean-only redo the cleaning without downloading again
 python scrape.py --discover   list other useful BITS links found on the pages
@@ -25,6 +28,8 @@ import pymupdf
 import requests
 from bs4 import BeautifulSoup, Comment, NavigableString
 
+from pdf_text import bold_lines, page_text
+
 try:
     import truststore            # check certificates the way Windows does
     truststore.inject_into_ssl()
@@ -38,7 +43,7 @@ THIN_PAGE_CHARS = 500        # below this, look at the page yourself
 DATA = Path("data")
 RAW, CLEAN, OLD = DATA / "raw", DATA / "clean", DATA / "old"
 MANIFEST = DATA / "manifest.csv"
-MANIFEST_FIELDS = ["id", "url", "campus", "category", "tier", "retrieved_on",
+MANIFEST_FIELDS = ["id", "url", "campus", "category", "tier", "applies_to", "retrieved_on",
                    "characters", "content_hash", "result"]
 
 
@@ -103,7 +108,8 @@ DROP_TAGS = ["script", "style", "noscript", "nav", "header", "footer", "select",
              "textarea", "svg", "iframe", "template"]
 # Where the real content usually sits. The first one with enough text is used.
 MAIN_AREAS = ["#Content", "main", "[role=main]"]
-DROP_NAMES = re.compile(r"(^|[-_])(menu|navbar|nav|footer|cookie|breadcrumbs?|offcanvas)([-_]|$)", re.I)
+DROP_NAMES = re.compile(r"(^|[-_])(menu|navbar|nav|footer|cookie|breadcrumbs?|offcanvas)([-_]|$)"
+                        r"|^(sidebar|feedback)\d*$", re.I)
 BLOCKS = {"p", "div", "section", "article", "main", "ul", "ol", "li", "table", "dl",
           "dt", "dd", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "td",
           "th", "tbody", "thead", "center", "figure", "fieldset"}
@@ -214,7 +220,11 @@ def read_pdf(path):
         title = tidy(doc.metadata.get("title") or "")
         for number, page in enumerate(doc, start=1):
             lines.append(f"[page {number}]")
-            lines.extend(line.rstrip() for line in page.get_text(sort=True).splitlines() if line.strip())
+            headings = set(bold_lines(page)[1])
+            for line in page_text(page).splitlines():
+                if line.strip():
+                    is_heading = " ".join(line.split()) in headings
+                    lines.append("### " + tidy(line) if is_heading else line.rstrip())
     return title, lines
 
 
@@ -259,6 +269,12 @@ def raw_file(source_id):
 def download_all(sources):
     fetcher, results = Fetcher(), {}
     for number, source in enumerate(sources, start=1):
+        if source.get("method") == "manual":
+            saved = raw_file(source["id"])
+            results[source["id"]] = "saved by hand" if saved else (
+                f"MANUAL: open the url in a browser and save it as data\\raw\\{source['id']}.pdf")
+            print(f"[{number}/{len(sources)}] {source['id']}: {results[source['id']]}")
+            continue
         try:
             content, extension = fetcher.download(source["url"])
         except RuntimeError as error:
@@ -295,7 +311,10 @@ def clean_all(sources, downloads):
             continue
         text = "\n".join(page["lines"])
         digest = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
-        retrieved = today if download == "ok" else before.get("retrieved_on", "unknown")
+        if source.get("method") == "manual":
+            retrieved = date.fromtimestamp(raw_file(source["id"]).stat().st_mtime).isoformat()
+        else:
+            retrieved = today if download == "ok" else before.get("retrieved_on", "unknown")
         output = CLEAN / f"{source['id']}.md"
         if not before.get("content_hash"):
             result = "new"
@@ -312,7 +331,8 @@ def clean_all(sources, downloads):
         header = [f"{key}: {value}" for key, value in [
             ("id", source["id"]), ("title", page["title"]), ("source_url", source["url"]),
             ("campus", source["campus"]), ("category", source["category"]),
-            ("tier", source["tier"]), ("retrieved_on", retrieved)]]
+            ("tier", source["tier"]), ("applies_to", source.get("applies_to", "not stated")),
+            ("retrieved_on", retrieved)]]
         output.write_text("---\n" + "\n".join(header) + "\n---\n\n" + text + "\n", encoding="utf-8")
         rows.append({**source, "retrieved_on": retrieved, "characters": len(text),
                      "content_hash": digest, "result": result})

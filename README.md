@@ -4,7 +4,7 @@ A question-answering assistant for students considering BITS Pilani (Pilani, Goa
 
 > **Unofficial student project.** Not affiliated with or endorsed by BITS Pilani. Always confirm fees, cutoffs and deadlines on the [official admissions site](https://admissions.bits-pilani.ac.in/).
 
-**Status: early development.** Data collection scripts are written. Search and the chat interface are not built yet.
+**Status: early development.** Data collection, chunking, keyword search and short extracted answers work. Embedding search, written answers from a language model and the chat interface are not built yet.
 
 ## Why this project
 
@@ -53,39 +53,72 @@ List more BITS links worth adding (nothing is downloaded):
 .\.venv\Scripts\python.exe scrape.py --discover
 ```
 
-Extract text from a PDF, page by page:
+Extract text from a PDF, page by page. Download the [2025-26 Bulletin](https://www.bits-pilani.ac.in/wp-content/uploads/uploadsnew/Academic-Bulletin-2025-26.pdf) as `data\bulletin.pdf` first:
 
 ```powershell
-.\.venv\Scripts\python.exe extract.py data\ar.pdf data\ar_pages.json
+.\.venv\Scripts\python.exe extract.py data\bulletin.pdf data\bulletin_pages.json
+```
+
+Split everything into chunks, then read a few:
+
+```powershell
+.\.venv\Scripts\python.exe make_chunks.py
+.\.venv\Scripts\python.exe make_chunks.py --find "EEE F342"
+```
+
+Ask a question and get a short answer with its source:
+
+```powershell
+.\.venv\Scripts\python.exe ask.py "cse cutoff goa"
+.\.venv\Scripts\python.exe ask.py "mess timings" --campus hyderabad
+```
+
+Measure accuracy on `data/test_questions.csv`:
+
+```powershell
+.\.venv\Scripts\python.exe evaluate.py
+```
+
+See the raw search results:
+
+```powershell
+.\.venv\Scripts\python.exe search.py "hostel rooms for first year" --campus goa
 ```
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `sources.csv` | Pages to collect, with campus, category and source tier |
+| `sources.csv` | Pages to collect, with campus, category, source tier and the year each applies to |
 | `scrape.py` | Downloads pages, removes menus, and records what changed |
 | `extract.py` | Extracts text from a PDF |
-| `show.py` | Finds a phrase in the text extracted to `data/ar_pages.json` |
-| `try_regex.py` | Tests the pattern used to split the regulations into clauses |
+| `pdf_text.py` | Reads two-column pages in the correct order |
+| `show.py` | Finds a phrase in extracted text |
+| `make_chunks.py` | Splits the text into chunks by course, semester table, question or section |
+| `search.py` | Finds the best chunks for a question by keyword (BM25) |
+| `ask.py` | Gives a short answer from the facts table or the best passage, or says it doesn't know |
+| `evaluate.py` | Scores `ask.py` on the test questions |
 | `data/facts.csv` | Fees, cutoffs, scholarships, placements and Practice School figures, with sources |
+| `data/test_questions.csv` | 50 questions with expected answers, split into dev and test |
 | `data/applicant_questions.csv` | Draft questions for testing |
-| `data/text/` | Hand-written explanations with source links |
+| `data/text/` | Hand-written explanations with source links. Files starting with `vlog_` are short notes on student YouTube videos |
 
 ## Data rules
 
 - The scraper follows `robots.txt`, pauses between requests and stops when a site refuses.
 - Official documents are not stored in this repository, because BITS owns them. The scripts download them again.
 - Every number keeps its source. Placement figures also keep their phase, because early-phase figures are not full-year results.
+- Notes on student videos are paraphrased, link to the video, and are labelled `student experience`. Where a claim differs from an official document, the note says so.
 - No personal data about students is collected.
 
 ## Roadmap
 
 - [x] PDF text extraction
 - [x] Web scraper
-- [ ] Split documents into chunks
+- [x] Split documents into chunks
 - [ ] Test set of 100 questions
-- [ ] Keyword and embedding search
+- [x] Keyword search
+- [ ] Embedding search
 - [ ] Cited answers, with "I don't know" when evidence is missing
 - [ ] Web interface and launch
 - [ ] Student contributions with moderation
