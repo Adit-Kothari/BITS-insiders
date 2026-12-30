@@ -16,6 +16,8 @@ data/clean/
 data/old/
 data/*_pages.json
 data/chunks.jsonl
+data/embeddings.npz
+data/answer_cache.json
 data/discovered.csv
 data/manifest.csv
 

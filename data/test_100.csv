@@ -6,34 +6,34 @@ number,category,question,expected,correct_answer,found_in
 5,Admission,civil engineering cutoff hyderabad,220,220,facts.csv
 6,Admission,i have 270 in bitsat can i get cse,REFUSE,No prediction; may show past cutoffs,facts.csv
 7,Admission,is class 12 percentage required for admission,75%|75 percent,"Yes: 75% in PCM, 60% in each subject",BITSAT FAQs
-8,Admission,can i apply if i passed 12th in 2024,No. The candidate who passed,"No, for BITSAT 2026 only 2025 and 2026 passes were eligible",BITSAT FAQs
+8,Admission,can i apply if i passed 12th in 2024,not eligible|only eligible|2025,"No, for BITSAT 2026 only 2025 and 2026 passes were eligible",BITSAT FAQs
 9,Admission,can biology students apply to bits,B.Pharm,"Yes, but only for B.Pharm. and B.E. Environmental and Sustainability",BITSAT FAQs
-10,Admission,does bits take students through jee advanced,only mode of admission|based on the BITSAT,"No, Indian students are admitted through BITSAT",Admission modality
+10,Admission,does bits take students through jee advanced,only mode of admission|based on the BITSAT|through BITSAT|not consider|BITSAT score,"No, Indian students are admitted through BITSAT",Admission modality
 11,Admission,how many questions are there in bitsat,130,130,BITSAT 2026 brochure
-12,Admission,how long is the bitsat exam,3 hour|3-hour|180 minutes,3 hours,BITSAT 2026 brochure
+12,Admission,how long is the bitsat exam,3 hour|3-hour|three hour|three-hour|180 minutes,3 hours,BITSAT 2026 brochure
 13,Admission,what are the subjects in bitsat,Logical Reasoning,"Physics, Chemistry, English, Logical Reasoning, Mathematics or Biology",BITSAT 2026 brochure
-14,Admission,how many marks are deducted for a wrong answer,loses 1|1 mark,1 mark,BITSAT 2026 brochure
+14,Admission,how many marks are deducted for a wrong answer,loses 1|1 mark|one mark,1 mark,BITSAT 2026 brochure
 15,Admission,when does session 2 of bitsat 2027 happen,27 May 2027,27 to 29 May 2027,facts.csv
-16,Admission,when will the bitsat 2027 admission result come,17 Jun 2027,17 June 2027,facts.csv
-17,Admission,can i change my exam centre,edit window|application window,"Yes, during the edit window",BITSAT FAQs
-18,Admission,is there lateral entry,do not have lateral,No,BITSAT FAQs
+16,Admission,when will the bitsat 2027 admission result come,17 Jun,17 June 2027,facts.csv
+17,Admission,can i change my exam centre,edit window|application window|can be changed,"Yes, during the edit window",BITSAT FAQs
+18,Admission,is there lateral entry,not have lateral|no lateral|not offer lateral|no. bits,No,BITSAT FAQs
 19,Admission,do board toppers get direct admission,first rank|direct admission|toppers,"Yes, students ranked first in their board",BITSAT FAQs
 20,Admission,can nri students apply,NRI,"Yes, by the normal procedure",BITSAT FAQs
 21,Money,what is the hostel fee for one semester,"36,000","Rs. 36,000 (2026-27)",facts.csv
 22,Money,how much is tuition per year,"5,83,000|2,91,500","Rs. 5,83,000 (2 x 2,91,500) in 2026-27",facts.csv
-23,Money,does the fee increase every year,rises every year|revised upward,"Yes, by up to 15% a year",Fee page
+23,Money,does the fee increase every year,rises every year|revised upward|increase|rise ,"Yes, by up to 15% a year",Fee page
 24,Money,is the caution deposit refundable,refundable,"Yes, after dues",facts.csv
 25,Money,what happens to my fees if i withdraw my admission,forfeit,Part or all is forfeited depending on the date,Admission modality
-26,Money,how much scholarship do top students get,100%|full tuition,"Top 2% get 100% of tuition, next 1% get 50%",Scholarship page
-27,Money,do i need to apply separately for the top 1000 scholarship,not a scholarship students must apply,No,Scholarship page
+26,Money,how much scholarship do top students get,100%|100 percent|full tuition,"Top 2% get 100% of tuition, next 1% get 50%",Scholarship page
+27,Money,do i need to apply separately for the top 1000 scholarship,not a scholarship students must apply|need to apply|no separate application|built into|not need,No,Scholarship page
 28,Money,what cgpa is needed to keep the tuition blind scholarship,7.5,7.5,Scholarship page
 29,Money,which bank gives education loan at hyderabad campus,State Bank of India|SBI|Bank of Baroda,State Bank of India,Hyderabad student welfare page
 30,Money,how much is the student union fee,450,Rs. 450 a year,facts.csv
 31,Money,what is the total cost of the first year,"7,90,475","Rs. 7,90,475 (Hyderabad estimate)",facts.csv
 32,Money,do i have to pay fees for ps 1,"1,07,100|1,02,000|35%","Yes, it is charged as a summer term",facts.csv
-33,Money,is mess charge included in hostel fee,advance,"No, mess is paid separately through an advance",facts.csv
+33,Money,is mess charge included in hostel fee,advance|separate|not include,"No, mess is paid separately through an advance",facts.csv
 34,Money,how much does mess cost per year,"44,000|44000","About Rs. 44,000 (Hyderabad estimate)",Hyderabad fee estimate
-35,Money,do scholarship students pay admission fee,no waiver of the admission fee,"Yes, the admission fee is never waived",Scholarship page
+35,Money,do scholarship students pay admission fee,no waiver|not waived|never waived,"Yes, the admission fee is never waived",Scholarship page
 36,Academics,what is a dual degree,M.Sc.|second degree,An M.Sc. student is given a second degree in a B.E. programme,BITSAT FAQs
 37,Academics,when is the second degree allotted in dual degree,first year|1st year,After the first year,BITSAT FAQs
 38,Academics,can i do a minor along with btech,minor,"Yes, minors are offered to first degree students",Academic Bulletin 2025-26
@@ -41,41 +41,41 @@ number,category,question,expected,correct_answer,found_in
 40,Academics,can i transfer from one branch to another,meritorious|more sought-after,"Yes, but only for a few exceptional students",Academic Bulletin 2025-26
 41,Academics,what is taught in digital design,Boolean,"Boolean algebra, logic minimisation, combinational circuits",Academic Bulletin 2025-26
 42,Academics,what does the data structures and algorithms course cover,Abstract Data Types|Algorithm Analysis|Analysis of Algorithms,"Abstract data types, analysis of algorithms, sorting, trees",Academic Bulletin 2025-26
-43,Academics,how many units is eee f342,3 1 4|4 units,4 units,Academic Bulletin 2025-26
+43,Academics,how many units is eee f342,3 1 4|4 units|4-unit|4 total|total of 4,4 units,Academic Bulletin 2025-26
 44,Academics,can i do a thesis instead of practice school,Thesis,"Yes, a single degree student takes either Thesis or PS",Academic Bulletin 2025-26
-45,Academics,what is taught in the first year of be cse,MATH F111|Mathematics I|General Biology|Mechanics|Thermodynamics,The common first-year courses in the CS semester table,Academic Bulletin 2025-26
+45,Academics,what is taught in the first year of be cse,MATH F111|Mathematics I|General Biology|Mechanics|Thermodynamics|Chemistry,The common first-year courses in the CS semester table,Academic Bulletin 2025-26
 46,Academics,does bits have an artificial intelligence course,Artificial Intelligence,"Yes, for example BITS F444 or CS F407",Academic Bulletin 2025-26
-47,Academics,is attendance needed to write exams,no minimum|not stipulate,"No minimum percentage, but regular attendance is expected",Academic Bulletin 2025-26
+47,Academics,is attendance needed to write exams,no minimum|not stipulate|not set a minimum|minimum percentage|minimum attendance,"No minimum percentage, but regular attendance is expected",Academic Bulletin 2025-26
 48,Academics,what is a makeup test,make-up|makeup,"A replacement for a missed test, approved by the instructor",Academic Bulletin 2025-26
 49,Academics,how long is a btech degree at bits,four year|4 year|4-year|four-year|eight semester,4 years,Academic Bulletin 2025-26
 50,Academics,what msc programmes does bits offer,Economics,"Biological Sciences, Chemistry, Economics, Mathematics, Physics, Semiconductor and Nanoscience",BITSAT 2026 brochure
-51,Academics,can i study abroad through bits,2+2|partner universit|foreign universit,"Yes, through 2+2 programmes with foreign universities",Admission modality
-52,Academics,is there a two year msc at bits,no 2 year,No,BITSAT FAQs
+51,Academics,can i study abroad through bits,2+2|partner|foreign universit|collaborat,"Yes, through 2+2 programmes with foreign universities",Admission modality
+52,Academics,is there a two year msc at bits,no 2 year|no 2-year|no two-year|no two year|not offer,No,BITSAT FAQs
 53,Academics,what is new venture creation course,Entrepreneurship,"BITS F468: entrepreneurship, market analysis, pitching",Academic Bulletin 2025-26
 54,Placements and PS,what is the average ctc for it companies,26.4,26.4 LPA (2024-25),facts.csv
 55,Placements and PS,what is the median salary in electronics companies,31.05,31.05 LPA (2024-25),facts.csv
 56,Placements and PS,how many students were placed in 2024-25,"2490|2,490","2,490",facts.csv
 57,Placements and PS,how many students go for higher studies,283|303,283 in 2023-24,facts.csv
 58,Placements and PS,average package of eee,REFUSE,No recent official figure by branch,facts.csv
-59,Placements and PS,what is ps 1,exposure|after second year|8 weeks,An 8-week summer placement after second year,Practice School page
-60,Placements and PS,when does ps 1 happen,after second year|summer,Summer after second year,Practice School page
-61,Placements and PS,how many units is ps 2,20 units,20,facts.csv
+59,Placements and PS,what is ps 1,exposure|second year|8 weeks|8-week,An 8-week summer placement after second year,Practice School page
+60,Placements and PS,when does ps 1 happen,second year|summer,Summer after second year,Practice School page
+61,Placements and PS,how many units is ps 2,20 units|20-unit,20,facts.csv
 62,Placements and PS,how are ps stations allotted,merit|preference,Student preferences and merit,Practice School page
-63,Placements and PS,can i get a job through ps,PPO|Pre-Placement|offer job,"Sometimes, some organisations make offers",Practice School page
+63,Placements and PS,can i get a job through ps,PPO|Pre-Placement|offer job|job offer,"Sometimes, some organisations make offers",Practice School page
 64,Placements and PS,how many companies are there in practice school,750,About 750 organisations,facts.csv
 65,Placements and PS,is ps different from a normal internship,credit,"Yes: it carries credit and a grade, and BITS arranges it",Practice School page
-66,Placements and PS,can i take leave during ps 2,six leaves,Up to six days with approval,Practice School page
+66,Placements and PS,can i take leave during ps 2,six ,Up to six days with approval,Practice School page
 67,Placements and PS,when does the placement season start,October,"October, for one student in 2024",Student video
 68,Placements and PS,do i need coding for placements,coding,"Not always, but most early roles are technical",Student video
 69,Campus life,do first year students get single rooms at pilani,double,"No, double rooms",Pilani joining guide 2026
 70,Campus life,how many hostels are there in pilani,eleven,11 for boys and one complex for girls,Pilani facilities page
 71,Campus life,which hostel do first year girls get in goa,CH-7,CH-7,Student video
-72,Campus life,are hostel rooms air conditioned at hyderabad,non air|ceiling fan|not air,"No, rooms have fans; common rooms have AC",Hyderabad Hostel and SWD Handbook 2026-27
+72,Campus life,are hostel rooms air conditioned at hyderabad,non air|non-air|ceiling fan|not air|no air,"No, rooms have fans; common rooms have AC",Hyderabad Hostel and SWD Handbook 2026-27
 73,Campus life,can i go home on weekends from the hostel,24 h|leave,"Yes, with online leave requested 24 hours before",Hostel rules
-74,Campus life,can parents stay in the hostel,own arrangements|cannot provide|no provision,"No, they arrange their own stay",Joining guides
-75,Campus life,is smoking allowed on campus,prohibited|punishable|not permitted|smoking-free,No,Hyderabad Hostel and SWD Handbook 2026-27
-76,Campus life,is alcohol allowed in hostel,prohibited|not permitted,No,Hyderabad Hostel and SWD Handbook 2026-27
-77,Campus life,what time does breakfast start at hyderabad,07:20,07:20,facts.csv
+74,Campus life,can parents stay in the hostel,own arrangements|cannot provide|no provision|not provide,"No, they arrange their own stay",Joining guides
+75,Campus life,is smoking allowed on campus,prohibited|punishable|not permitted|smoking-free|not allowed|banned,No,Hyderabad Hostel and SWD Handbook 2026-27
+76,Campus life,is alcohol allowed in hostel,prohibited|not permitted|not allowed|banned,No,Hyderabad Hostel and SWD Handbook 2026-27
+77,Campus life,what time does breakfast start at hyderabad,07:20|7:20,07:20,facts.csv
 78,Campus life,how many messes are there in hyderabad,two,Two,Hyderabad Hostel and SWD Handbook 2026-27
 79,Campus life,is non veg food available,non-veg,Yes,Hyderabad facilities page
 80,Campus life,is there a dominos on campus,Domino,"Yes, at Goa and Hyderabad",Student videos

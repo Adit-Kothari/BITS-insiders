@@ -4,9 +4,9 @@ A question-answering assistant for students considering BITS Pilani (Pilani, Goa
 
 > **Unofficial student project.** Not affiliated with or endorsed by BITS Pilani. Always confirm fees, cutoffs and deadlines on the [official admissions site](https://admissions.bits-pilani.ac.in/).
 
-**Status: early development.** Data collection, chunking, keyword search and short extracted answers work. Embedding search, written answers from a language model and the chat interface are not built yet.
+**Status: early development.** Data collection, keyword and meaning search, and written answers with sources work from the command line. The chat interface is not built yet.
 
-**Accuracy so far:** 40 of 100 correct on a set of questions the code had not seen (31 December 2026). It is not ready for real applicants. See [TEST_RESULTS.md](TEST_RESULTS.md) for every question and answer.
+**Accuracy so far:** 88 of 100 correct, 7 declined and 5 wrong (31 December 2026), after checking every answer by hand. The earlier version without a language model got 40. It is not ready for real applicants. See [TEST_RESULTS.md](TEST_RESULTS.md) for every question and answer.
 
 ## Why this project
 
@@ -19,15 +19,19 @@ General chatbots often mix up years, campuses and placement phases. This project
 
 ```mermaid
 flowchart LR
-    A[Official pages and PDFs] --> B[Extract and clean]
+    A[Official pages, PDFs and student video notes] --> B[Extract and clean]
     B --> C[Split into chunks]
-    C --> D[(Search index)]
-    B --> E[(Facts table)]
-    Q[Question] --> R{Text or number?}
-    R --> D
-    R --> E
-    D --> G[Answer with citations]
-    E --> G
+    C --> D[Keyword search]
+    C --> E[Meaning search]
+    Q[Question] --> D
+    Q --> E
+    D --> F[Best 10 passages]
+    E --> F
+    T[Facts table] --> G[Gemini writes a short answer]
+    F --> G
+    G --> H{"Is every number in the cited sources?"}
+    H -->|yes| I[Answer with sources]
+    H -->|no| J["I don't have a reliable answer"]
 ```
 
 ## Setup
@@ -68,18 +72,33 @@ Split everything into chunks, then read a few:
 .\.venv\Scripts\python.exe make_chunks.py --find "EEE F342"
 ```
 
-Ask a question and get a short answer with its source:
+Build the index for searching by meaning. The model runs on your computer and is downloaded once (about 70 MB):
+
+```powershell
+.\.venv\Scripts\python.exe embed.py
+```
+
+Create a [Gemini API key](https://aistudio.google.com/apikey) and save it in a file named `.env`, which Git ignores:
+
+```
+GEMINI_API_KEY=your-key
+```
+
+On Gemini's free tier, Google may use what you send to improve its products. This project sends the question and passages from its own data.
+
+Ask a question and get a short answer with its source. Without a key, or with `--simple`, a simpler rule-based version answers:
 
 ```powershell
 .\.venv\Scripts\python.exe ask.py "cse cutoff goa"
 .\.venv\Scripts\python.exe ask.py "mess timings" --campus hyderabad
 ```
 
-Measure accuracy. The first command runs the questions used during development; the second runs the 100-question test and rewrites `TEST_RESULTS.md`:
+Measure accuracy. The first command runs the questions used during development; the second runs the 100-question test and rewrites `TEST_RESULTS.md`; the third checks whether search finds the answers, and needs no key:
 
 ```powershell
 .\.venv\Scripts\python.exe evaluate.py
 .\.venv\Scripts\python.exe evaluate.py --hundred
+.\.venv\Scripts\python.exe evaluate.py --sources
 ```
 
 See the raw search results:
@@ -99,10 +118,14 @@ See the raw search results:
 | `show.py` | Finds a phrase in extracted text |
 | `make_chunks.py` | Splits the text into chunks by course, semester table, question or section |
 | `search.py` | Finds the best chunks for a question by keyword (BM25) |
-| `ask.py` | Gives a short answer from the facts table or the best passage, or says it doesn't know |
+| `ask.py` | Answers a question. Also holds the simple version that needs no language model |
+| `embed.py` | Search by meaning, with a local embedding model |
+| `rag.py` | Finds sources, asks Gemini, and checks the numbers in its answer |
+| `llm.py` | The only file that talks to Gemini |
 | `evaluate.py` | Scores `ask.py` on the test questions |
 | `data/facts.csv` | Fees, cutoffs, scholarships, placements and Practice School figures, with sources |
 | `TEST_RESULTS.md` | Latest result of the 100-question test |
+| `data/hand_checks.csv` | Marks corrected by hand, with reasons |
 | `data/test_100.csv` | 100 applicant questions with correct answers and where each is found |
 | `data/test_questions.csv` | 50 questions with expected answers, split into dev and test |
 | `data/applicant_questions.csv` | Draft questions for testing |
@@ -123,8 +146,10 @@ See the raw search results:
 - [x] Split documents into chunks
 - [x] Test set of 100 questions
 - [x] Keyword search
-- [ ] Embedding search
-- [ ] Cited answers, with "I don't know" when evidence is missing
+- [x] Embedding search
+- [x] Cited answers, with "I don't know" when evidence is missing
+- [x] Reach at least 85 of 100 on the test
+- [ ] Test on questions from real applicants
 - [ ] Web interface and launch
 - [ ] Student contributions with moderation
 

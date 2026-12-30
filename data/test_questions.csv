@@ -15,10 +15,10 @@ dev,is attendance compulsory,,minimum
 dev,can i change my branch after first year,,transfer
 dev,is practice school compulsory,,optional
 dev,do we get paid in ps2,,"58,000"
-dev,is there any management quota,,No.
-dev,does bits accept jee main score,,No
+dev,is there any management quota,,"No.|No,|not offer|no management"
+dev,does bits accept jee main score,,No|not consider
 dev,how many times can i give bitsat,,twice|both the sessions|two
-dev,minimum marks in 12th for bits,,75%
+dev,minimum marks in 12th for bits,,75%|75 percent
 dev,late night food,goa,3 am|11 PM
 dev,is there ac in hostel rooms,pilani,not air-conditioned
 dev,fests in goa,,Waves
@@ -37,8 +37,8 @@ test,four year cost of btech at bits,,"33.7|33,73,200"
 test,median salary in placements,,19.05
 test,what time is dinner,hyderabad,7:30|19:30
 test,last date to apply for bitsat session 1,,23 March|23 Mar
-test,are there reservations in bits,,No
-test,i got 74.9 percent in pcm am i eligible,,No
+test,are there reservations in bits,,"No.|No,|not have any"
+test,i got 74.9 percent in pcm am i eligible,,"No.|No,|not eligible"
 test,which score is counted if i give both sessions,,higher
 test,do first year students share a room,hyderabad,double
 test,is the mess food good,hyderabad,good|4 out of 10

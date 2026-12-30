@@ -4,7 +4,9 @@ python ask.py "cse cutoff goa"
 python ask.py "mess timings" --campus hyderabad
 python ask.py "is attendance compulsory" --why      also show how it chose
 
-Three steps:
+With data/embeddings.npz and a Gemini key in .env, the answer is written by Gemini
+from the project's own data (see rag.py). Add --simple for the version below, which
+needs neither:
   1. Numbers and dates come from data/facts.csv, never from search.
   2. Everything else: find the best passage, then keep only the sentences that
      match the question.
@@ -411,18 +413,40 @@ class Answerer:
         return {"answer": text, "sources": sources, "from": "search", "ranked": ranked}
 
 
+def choose_answerer(simple=False):
+    """The Gemini version when it is set up, otherwise the simple one."""
+    if simple:
+        return Answerer()
+    from embed import STORE
+    from llm import api_key
+    missing = [name for name, ready in [("data/embeddings.npz (run embed.py)", STORE.exists()),
+                                        ("a Gemini key in .env", bool(api_key()))] if not ready]
+    if missing:
+        print(f"Using the simple version, because this is missing: {', '.join(missing)}.")
+        return Answerer()
+    from rag import RagAnswerer
+    return RagAnswerer()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("question")
+    parser.add_argument("--simple", action="store_true", help="answer without Gemini")
     parser.add_argument("--campus", choices=CAMPUSES)
     parser.add_argument("--why", action="store_true", help="show how the answer was chosen")
     options = parser.parse_args()
-    result = Answerer().ask(options.question, options.campus)
+    from llm import LLMError
+    try:
+        result = choose_answerer(options.simple).ask(options.question, options.campus)
+    except LLMError as error:
+        sys.exit(str(error))
     print("\n" + result["answer"])
     for source in result["sources"]:
         print(f"  Source: {source}")
     if options.why:
         print(f"\nAnswered from: {result['from']}")
+        for text in result.get("cited", []):
+            print(f"  used {' '.join(text.split())[:300]}")
         for score, covered, chunk, *_ in result["ranked"][:3]:
             print(f"  score {score:.2f}, covers {covered:.0%} of the question: {chunk['heading']} [{chunk['id']}]")
 
