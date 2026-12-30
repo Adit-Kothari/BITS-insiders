@@ -6,6 +6,8 @@ A question-answering assistant for students considering BITS Pilani (Pilani, Goa
 
 **Status: early development.** Data collection, chunking, keyword search and short extracted answers work. Embedding search, written answers from a language model and the chat interface are not built yet.
 
+**Accuracy so far:** 40 of 100 correct on a set of questions the code had not seen (31 December 2026). It is not ready for real applicants. See [TEST_RESULTS.md](TEST_RESULTS.md) for every question and answer.
+
 ## Why this project
 
 General chatbots often mix up years, campuses and placement phases. This project handles the two kinds of question separately:
@@ -73,10 +75,11 @@ Ask a question and get a short answer with its source:
 .\.venv\Scripts\python.exe ask.py "mess timings" --campus hyderabad
 ```
 
-Measure accuracy on `data/test_questions.csv`:
+Measure accuracy. The first command runs the questions used during development; the second runs the 100-question test and rewrites `TEST_RESULTS.md`:
 
 ```powershell
 .\.venv\Scripts\python.exe evaluate.py
+.\.venv\Scripts\python.exe evaluate.py --hundred
 ```
 
 See the raw search results:
@@ -99,6 +102,8 @@ See the raw search results:
 | `ask.py` | Gives a short answer from the facts table or the best passage, or says it doesn't know |
 | `evaluate.py` | Scores `ask.py` on the test questions |
 | `data/facts.csv` | Fees, cutoffs, scholarships, placements and Practice School figures, with sources |
+| `TEST_RESULTS.md` | Latest result of the 100-question test |
+| `data/test_100.csv` | 100 applicant questions with correct answers and where each is found |
 | `data/test_questions.csv` | 50 questions with expected answers, split into dev and test |
 | `data/applicant_questions.csv` | Draft questions for testing |
 | `data/text/` | Hand-written explanations with source links. Files starting with `vlog_` are short notes on student YouTube videos |
@@ -116,7 +121,7 @@ See the raw search results:
 - [x] PDF text extraction
 - [x] Web scraper
 - [x] Split documents into chunks
-- [ ] Test set of 100 questions
+- [x] Test set of 100 questions
 - [x] Keyword search
 - [ ] Embedding search
 - [ ] Cited answers, with "I don't know" when evidence is missing
